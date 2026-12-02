@@ -3,29 +3,35 @@ include("config.php");
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-$category = $_GET['q'];
+$category = isset($_GET['q']) ? $_GET['q'] : '1';
 $_SESSION['category'] = $category;
 
-if ($category == 1) {
+if ($category === '1' || $category === '') {
     $category_cond = "1";
 } else {
-    $category_cond = "cat_name = '" . $category . "'";
+    $safe_category = mysqli_real_escape_string($dbh, $category);
+    $category_cond = "cat_name = '" . $safe_category . "'";
 }
 
 $query_stmt = "SELECT product_id,name,buying_price,renting_price_per_day,cat_name FROM products p,categories c WHERE " . $category_cond . " AND p.category_id = c.category_id";
 $query_obj = mysqli_query($dbh, $query_stmt);
+$result = [];
 if (!$query_obj) {
     echo mysqli_error($dbh);
 } else {
     $result = mysqli_fetch_all($query_obj, MYSQLI_ASSOC);
 }
 
-for ($i = 1; $i <= mysqli_num_rows($query_obj); $i++) { ?>
+for ($i = 1; $i <= count($result); $i++) {
+    $catLower = strtolower($result[$i - 1]['cat_name']);
+    $nameLower = strtolower($result[$i - 1]['name']);
+    $imgSrc = 'img/product/categories/' . str_replace(' ', '%20', $catLower) . '/' . str_replace(' ', '%20', $nameLower) . '/' . str_replace(' ', '%20', $nameLower) . '%20(1).jpeg';
+?>
     <div class="id col-lg-4 col-sm-6">
         <div class="single_product_item">
             <form method="post" action="single-product.php">
                 <button type="submit" name="id" value="<?php echo $result[$i - 1]['product_id'] ?>">
-                    <img src="img/product/categories/<?php echo $result[$i - 1]['cat_name'] ?>/<?php echo $result[$i - 1]['name'] ?>/<?php echo $result[$i - 1]['name'] ?> (1).jpeg" alt="" />
+                    <img src="<?php echo htmlspecialchars($imgSrc, ENT_QUOTES); ?>" alt="<?php echo htmlspecialchars($result[$i - 1]['name'], ENT_QUOTES); ?>" />
                 </button>
             </form>
             <div class="single_product_text">

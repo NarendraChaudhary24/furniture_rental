@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>WittyWarriors</title>
+    <title>NK Furniture Rental</title>
     <link rel="icon" href="img/favicon.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/animate.css">
@@ -51,6 +51,7 @@
         }
 
         function showUser(category) {
+            var xmlhttp;
             if (window.XMLHttpRequest) {
                 xmlhttp = new XMLHttpRequest();
             } else {
@@ -59,14 +60,14 @@
             xmlhttp.onreadystatechange = function() {
                 if (this.readyState == 4 && this.status == 200) {
                     var one = document.getElementsByClassName("dynamic");
-                    one[0].innerHTML = this.responseText;
-                    len = $.grep($.parseHTML(this.responseText), function(el, i) {
-                        return $(el).hasClass("id")
-                    }).length;
-                    document.getElementById('count').innerHTML = len;
+                    if (one.length > 0) {
+                        one[0].innerHTML = this.responseText;
+                        len = one[0].querySelectorAll(".id").length;
+                        document.getElementById('count').innerHTML = len;
+                    }
                 }
             };
-            xmlhttp.open("GET", "dynamichandler.php?q=" + category, true);
+            xmlhttp.open("GET", "dynamichandler.php?q=" + encodeURIComponent(category), true);
             xmlhttp.send();
         }
 
@@ -79,6 +80,7 @@
             {
                 to = 999999;
             }
+            var xmlhttp;
             if (window.XMLHttpRequest) {
                 xmlhttp = new XMLHttpRequest();
             } else {
@@ -87,18 +89,19 @@
             xmlhttp.onreadystatechange = function() {
                 if (this.readyState == 4 && this.status == 200) {
                     var one = document.getElementsByClassName("dynamic");
-                    one[0].innerHTML = this.responseText;
-                    len = $.grep($.parseHTML(this.responseText), function(el, i) {
-                        return $(el).hasClass("id")
-                    }).length;
-                    document.getElementById('count').innerHTML = len;
+                    if (one.length > 0) {
+                        one[0].innerHTML = this.responseText;
+                        len = one[0].querySelectorAll(".id").length;
+                        document.getElementById('count').innerHTML = len;
+                    }
                 }
             };
-            xmlhttp.open("GET", "sortbyprice.php?from=" + from + "&to=" + to, true);
+            xmlhttp.open("GET", "sortbyprice.php?from=" + encodeURIComponent(from) + "&to=" + encodeURIComponent(to), true);
             xmlhttp.send();
         }
 
         function addToCart(id) {
+            var xmlhttp;
             if (window.XMLHttpRequest) {
                 xmlhttp = new XMLHttpRequest();
             } else {
@@ -110,10 +113,12 @@
                     mod[0].innerHTML = this.responseText;   
                 }
             };
-            xmlhttp.open("GET", "carthandler.php?id=" + id + "&oper=add&qty=1", true);
+            xmlhttp.open("GET", "carthandler.php?id=" + encodeURIComponent(id) + "&oper=add&qty=1", true);
             xmlhttp.send();
         }
-        showUser(cat);
+        document.addEventListener("DOMContentLoaded", function() {
+            showUser(cat);
+        });
     </script>
 </head>
 
@@ -145,23 +150,22 @@
                             <div class="widgets_inner">
                                 <ul class="list">
                                     <li>
-                                        <a style="cursor: pointer;" onclick="showUser(this.name);" name="1">All</a>
+                                        <a style="cursor: pointer;" onclick="showUser('1'); return false;" href="category.php">All</a>
                                     </li>
                                     <li>
-                                        <a style="cursor: pointer;" onclick="showUser(this.name);" name="table">Tables</a>
+                                        <a style="cursor: pointer;" onclick="showUser('table'); return false;" href="category.php?c=table">Tables</a>
                                     </li>
                                     <li>
-                                        <a style="cursor: pointer;" onclick="showUser(this.name);" name="sofa">Sofas</a>
+                                        <a style="cursor: pointer;" onclick="showUser('sofa'); return false;" href="category.php?c=sofa">Sofas</a>
                                     </li>
                                     <li>
-                                        <a style="cursor: pointer;" onclick="showUser(this.name);" name="chair">Chairs</a>
+                                        <a style="cursor: pointer;" onclick="showUser('chair'); return false;" href="category.php?c=chair">Chairs</a>
                                     </li>
                                     <li>
-                                        <a style="cursor: pointer;" onclick="showUser(this.name);" name="dining">Dining Tables</a>
+                                        <a style="cursor: pointer;" onclick="showUser('dining'); return false;" href="category.php?c=dining">Dining Tables</a>
                                     </li>
                                 </ul>
                             </div>
-                        </aside>
                         </aside>
                     </div>
                 </div>

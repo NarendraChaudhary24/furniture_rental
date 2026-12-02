@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>WittyWarriors</title>
+  <title>NK Furniture Rental</title>
   <link rel="icon" href="img/favicon.png">
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/animate.css">
@@ -39,7 +39,7 @@
 <body>
   <?php
   include("config.php");
-  $id = $_POST['id'];
+  $id = isset($_POST['id']) ? (int)$_POST['id'] : (isset($_GET['id']) ? (int)$_GET['id'] : 1);
 
   $prod_query = "SELECT product_id,name,buying_price,cat_name,renting_price_per_day FROM products p,categories c WHERE product_id='" . $id . "' AND p.category_id = c.category_id";
   $prod_res = mysqli_query($dbh, $prod_query);
@@ -71,18 +71,21 @@
         <div class="col-lg-7 col-xl-7">
           <div class="product_slider_img">
             <div id="vertical">
-              <div data-thumb="img/product/categories/<?php echo $prod_fetch['cat_name']; ?>/<?php echo $prod_fetch['name'] ?>/<?php echo $prod_fetch['name'] ?> (1).jpeg">
-                <img src="img/product/categories/<?php echo $prod_fetch['cat_name']; ?>/<?php echo $prod_fetch['name'] ?>/<?php echo $prod_fetch['name'] ?> (1).jpeg" />
-              </div>
-              <div data-thumb="img/product/categories/<?php echo $prod_fetch['cat_name']; ?>/<?php echo $prod_fetch['name'] ?>/<?php echo $prod_fetch['name'] ?> (2).jpeg">
-                <img src="img/product/categories/<?php echo $prod_fetch['cat_name']; ?>/<?php echo $prod_fetch['name'] ?>/<?php echo $prod_fetch['name'] ?> (2).jpeg" />
-              </div>
-              <div data-thumb="img/product/categories/<?php echo $prod_fetch['cat_name']; ?>/<?php echo $prod_fetch['name'] ?>/<?php echo $prod_fetch['name'] ?> (3).jpeg">
-                <img src="img/product/categories/<?php echo $prod_fetch['cat_name']; ?>/<?php echo $prod_fetch['name'] ?>/<?php echo $prod_fetch['name'] ?> (3).jpeg" />
-              </div>
-              <div data-thumb="img/product/categories/<?php echo $prod_fetch['cat_name']; ?>/<?php echo $prod_fetch['name'] ?>/<?php echo $prod_fetch['name'] ?> (4).jpeg">
-                <img src="img/product/categories/<?php echo $prod_fetch['cat_name']; ?>/<?php echo $prod_fetch['name'] ?>/<?php echo $prod_fetch['name'] ?> (4).jpeg" />
-              </div>
+              <?php
+              $catLower = strtolower($prod_fetch['cat_name']);
+              $nameLower = strtolower($prod_fetch['name']);
+              for ($imgIdx = 1; $imgIdx <= 4; $imgIdx++) {
+                $diskRel = 'img/product/categories/' . $catLower . '/' . $nameLower . '/' . $nameLower . ' (' . $imgIdx . ').jpeg';
+                if (!file_exists(__DIR__ . '/../' . $diskRel)) {
+                  continue;
+                }
+                $imgUrl = 'img/product/categories/' . str_replace(' ', '%20', $catLower) . '/' . str_replace(' ', '%20', $nameLower) . '/' . str_replace(' ', '%20', $nameLower) . '%20(' . $imgIdx . ').jpeg';
+                $safeUrl = htmlspecialchars($imgUrl, ENT_QUOTES);
+              ?>
+                <div data-thumb="<?php echo $safeUrl; ?>">
+                  <img src="<?php echo $safeUrl; ?>" alt="<?php echo htmlspecialchars($prod_fetch['name'], ENT_QUOTES); ?>" />
+                </div>
+              <?php } ?>
             </div>
           </div>
         </div>
@@ -149,7 +152,7 @@
       <div class="tab-content" id="myTabContent">
         <div class="tab-pane fade" id="home" role="tabpanel" aria-labelledby="home-tab">
           <p>
-            <?php echo $prod_fetch["description"]; ?>
+            <?php echo isset($prod_fetch["description"]) ? $prod_fetch["description"] : ""; ?>
           </p>
         </div>
       </div>

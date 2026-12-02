@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>WittyWarriors</title>
+  <title>NK Furniture Rental</title>
   <link rel="icon" href="img/favicon.png">
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/animate.css">
@@ -101,7 +101,7 @@
                       <td>
                         <div class="media">
                           <div class="d-flex">
-                            <img width="100px" height="160px" src="img/product/categories/<?php echo $value['cat_name'] ?>/<?php echo $value['product_name'] ?>/<?php echo $value['product_name'] ?> (1).jpeg" alt="" />
+                            <img width="100px" height="160px" src="img/product/categories/<?php echo htmlspecialchars(str_replace(' ', '%20', strtolower($value['cat_name'])), ENT_QUOTES); ?>/<?php echo htmlspecialchars(str_replace(' ', '%20', strtolower($value['product_name'])), ENT_QUOTES); ?>/<?php echo htmlspecialchars(str_replace(' ', '%20', strtolower($value['product_name'])), ENT_QUOTES); ?>%20(1).jpeg" alt="" />
                           </div>
                         </div>
                       </td>
