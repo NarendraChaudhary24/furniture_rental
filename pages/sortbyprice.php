@@ -1,6 +1,8 @@
 <?php
 include("config.php");
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 $category = $_SESSION['category'];
 
 $from = $_GET['from'];

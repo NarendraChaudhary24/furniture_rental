@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zxx">
-<?php session_start(); ?>
+<?php if (session_status() === PHP_SESSION_NONE) { session_start(); } ?>
 
 <head>
   <meta charset="utf-8">

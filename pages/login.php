@@ -21,7 +21,9 @@
 <body>
     <?php
     include("config.php");
-    session_start();
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
     
     if (isset($_POST['register']) && ($_POST['password'] == $_POST['conf_pass'])) {
         $em = $_POST['email'];

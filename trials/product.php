@@ -1,5 +1,7 @@
 <?php
-    session_start();
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
     $id = $_POST['val'];
     if(!in_array($id,$_SESSION['visited']))
         array_push($_SESSION['visited'],$id);

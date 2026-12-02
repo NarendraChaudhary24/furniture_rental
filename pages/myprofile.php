@@ -57,7 +57,10 @@
 </head>
 
 <body>
-    <?php session_start();
+    <?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
     include("header.php");
     include("config.php");
 
