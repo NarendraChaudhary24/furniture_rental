@@ -1,4 +1,9 @@
 <?php
+ob_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 chdir(__DIR__ . '/../pages');
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);

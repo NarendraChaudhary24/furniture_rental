@@ -1,10 +1,15 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!doctype html>
 <html lang="zxx">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>WittyWarriors</title>
+    <title>NK Furniture Rental</title>
     <link rel="icon" href="img/favicon.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/animate.css">
@@ -18,10 +23,6 @@
 </head>
 
 <body>
-    <?php
-    session_start();
-
-    ?>
     <?php include("header.php"); ?>
     <section class="banner_part">
         <div class="container">
