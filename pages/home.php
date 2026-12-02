@@ -1,8 +1,3 @@
-<?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-?>
 <!doctype html>
 <html lang="zxx">
 
@@ -23,6 +18,10 @@ if (session_status() === PHP_SESSION_NONE) {
 </head>
 
 <body>
+    <?php
+    session_start();
+
+    ?>
     <?php include("header.php"); ?>
     <section class="banner_part">
         <div class="container">
